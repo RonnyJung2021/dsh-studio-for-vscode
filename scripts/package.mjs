@@ -37,11 +37,14 @@ const vsce = path.join(root, 'node_modules', '@vscode', 'vsce', 'vsce')
 const repository = pkg.repository
 const repoUrl =
   typeof repository === 'string' ? repository : typeof repository?.url === 'string' ? repository.url : ''
-const baseContentUrl = (repoUrl || `https://github.com/${pkg.publisher}/${pkg.name}`)
+const projectUrl = (repoUrl || `https://github.com/${pkg.publisher}/${pkg.name}`)
   .replace(/^git\+/, '')
   .replace(/\.git$/, '')
+// GitHub only serves raw files under /blob/ (pages) and /raw/ (bytes), never at the repo root.
+const baseContentUrl = `${projectUrl}/blob/main`
+const baseImagesUrl = `${projectUrl}/raw/main`
 
-execFileSync(process.execPath, [vsce, 'package', '--no-dependencies', '--allow-missing-repository', '--baseContentUrl', baseContentUrl, '--out', out], {
+execFileSync(process.execPath, [vsce, 'package', '--no-dependencies', '--allow-missing-repository', '--baseContentUrl', baseContentUrl, '--baseImagesUrl', baseImagesUrl, '--out', out], {
   stdio: 'inherit',
   cwd: root,
 })

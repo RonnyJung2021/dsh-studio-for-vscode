@@ -7,7 +7,7 @@
 <p align="center"><em>DSH inside VS Code: files and selections in the editor become chat references, and file links in the chat resolve back to the source.</em></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-0.1.1-blue" alt="version">
   <img src="https://img.shields.io/badge/VS%20Code-%E2%89%A5%201.90-007ACC" alt="VS Code">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey" alt="platform">
   <img src="https://img.shields.io/badge/tests-191%20passing-brightgreen" alt="tests">
