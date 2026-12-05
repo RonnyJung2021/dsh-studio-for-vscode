@@ -1,0 +1,8 @@
+dsh-studio-for-vscode
+
+Copyright © 2026 The dsh-studio-for-vscode Authors
+Licensed under the Apache License, Version 2.0.
+
+非官方社区项目，与 DeepSeek 无隶属关系，不代表 DeepSeek 官方立场。
+本扩展在本地以当前用户身份启动 DeepSeek Harness（@deepseek-ai/dsh），引擎的权限与在终端里直接运行一致。
+DeepSeek Harness 及其相关名称属于其各自权利人。

@@ -1,0 +1,923 @@
+{
+  "schema_version": "2",
+  "product": "dsh-studio",
+  "params": {
+    "flush_threshold": 20,
+    "flush_delay_ms": 60000,
+    "batch_max": 100,
+    "queue_max": 5000,
+    "http_timeout_ms": 10000,
+    "periodic_ms": 60000,
+    "engine_window_ms": 60000,
+    "heartbeat_fast_ms": 180000,
+    "heartbeat_slow_ms": 360000,
+    "heartbeat_preempt_ms": 270000,
+    "retry_ms": [
+      30000,
+      120000,
+      600000
+    ],
+    "retry_jitter": 0.2
+  },
+  "fields": {
+    "event": {
+      "type": "string",
+      "scope": "all",
+      "semantics": "事件名，固定枚举"
+    },
+    "event_id": {
+      "type": "string",
+      "scope": "all",
+      "semantics": "事件唯一标识，重试时不变"
+    },
+    "ts": {
+      "type": "long",
+      "scope": "all",
+      "semantics": "事件发生时刻，Unix 毫秒"
+    },
+    "schema_version": {
+      "type": "string",
+      "scope": "all",
+      "semantics": "结构版本，固定为 2"
+    },
+    "product": {
+      "type": "string",
+      "scope": "all",
+      "semantics": "产品线，固定为 dsh-studio"
+    },
+    "anon_id": {
+      "type": "string",
+      "scope": "all",
+      "semantics": "设备实例标识（机器 × 操作系统账户），用于去重与统计人数"
+    },
+    "app_version": {
+      "type": "string",
+      "scope": "all",
+      "semantics": "扩展版本"
+    },
+    "platform": {
+      "type": "string",
+      "scope": "all",
+      "semantics": "操作系统与 CPU 架构，例如 darwin-arm64"
+    },
+    "device_scope": {
+      "type": "string",
+      "scope": "all",
+      "semantics": "身份可合并范围；shared 表示两端共用同一设备标识，host 表示仅本端可用"
+    },
+    "host": {
+      "type": "string",
+      "scope": "host",
+      "semantics": "本行所属宿主：vscode、jetbrains 或 other"
+    },
+    "window_id": {
+      "type": "string",
+      "scope": "host",
+      "semantics": "本窗口的随机标识，仅本次窗口有效"
+    },
+    "host_version": {
+      "type": "string",
+      "scope": "host",
+      "semantics": "宿主 IDE 的版本"
+    },
+    "os_version": {
+      "type": "string",
+      "scope": "host",
+      "semantics": "操作系统版本"
+    },
+    "os_arch": {
+      "type": "string",
+      "scope": "host",
+      "semantics": "CPU 架构"
+    },
+    "launcher_host": {
+      "type": "string",
+      "scope": "engine",
+      "semantics": "拉起本次引擎进程的宿主：vscode、jetbrains 或 other"
+    },
+    "engine_version": {
+      "type": "string",
+      "scope": "engine",
+      "semantics": "引擎版本"
+    },
+    "engine_pid": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "引擎进程号；宿主行指所连引擎，引擎行指自身"
+    },
+    "engine_started_at": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例"
+    },
+    "session_id": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "哈希后的会话标识（sess_ 加 sha256 前 16 位），用于把引擎用量 join 回宿主"
+    },
+    "locale": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "界面语言"
+    },
+    "foreground_ms": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "本周期内窗口处于前台的毫秒数；0 是有效测量值"
+    },
+    "dropped_count": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "因队列溢出而丢弃的事件数，随下一条记录带出"
+    },
+    "launch_type": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "启动类型：cold 或 warm"
+    },
+    "launch_ms": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "进程启动到扩展激活的毫秒数"
+    },
+    "first_install": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "是否本宿主首次安装并启用统计：1 是，0 否"
+    },
+    "install_age_days": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "首次安装至今的天数；非首次安装时出现"
+    },
+    "period_start": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "本周期开始时刻，Unix 毫秒"
+    },
+    "period_end": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "本周期结束时刻，Unix 毫秒"
+    },
+    "window_count": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "当前打开的宿主窗口数"
+    },
+    "focused_count": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "当前处于前台的宿主窗口数"
+    },
+    "machine_active": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "本机是否有前台窗口：1 有，0 无"
+    },
+    "entry": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "用户操作入口的分类"
+    },
+    "with_context": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "新建会话时是否同时带入上下文：1 是，0 否"
+    },
+    "model": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "模型标识；调用方未提供时写 unknown"
+    },
+    "context_count": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "本次新建会话带入的上下文条数"
+    },
+    "attach_count": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "本次追加到已有会话的上下文条数"
+    },
+    "restart_reason": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "重启原因"
+    },
+    "restart_ms": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "重启流程耗时，毫秒"
+    },
+    "restart_ok": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "重启是否成功：1 是，0 否"
+    },
+    "fail_stage": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "重启失败的阶段；仅失败时出现"
+    },
+    "lost_reason": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "发现引擎失联的原因"
+    },
+    "lost_after_ms": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "本端最后一个周期结束到发现失联的间隔，毫秒"
+    },
+    "stop_cause": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "关闭引擎的原因"
+    },
+    "uptime_ms": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "引擎从启动到被关闭的毫秒数"
+    },
+    "open_sessions": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "关闭引擎时该引擎上的会话数；取不到就不写"
+    },
+    "error_type": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "异常类型名"
+    },
+    "error_module": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "异常发生模块"
+    },
+    "fatal": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "是否致命：1 是，0 否"
+    },
+    "stack_digest": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "异常位置摘要，仅允许 文件名:行:列"
+    },
+    "provider": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "归一化后的供应商；非官方供应商统一写 custom"
+    },
+    "provider_kind": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "供应商类型：official、custom 或 unknown"
+    },
+    "tokens_in": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "本窗口输入 Token 增量（含缓存）"
+    },
+    "tokens_out": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "本窗口输出 Token 增量"
+    },
+    "cache_read": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "本窗口缓存读取 Token 增量"
+    },
+    "cache_write": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "本窗口缓存写入 Token 增量"
+    },
+    "requests": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "本窗口模型调用次数，等于 req_ok、req_failed、req_aborted 之和"
+    },
+    "req_ok": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "本窗口成功完成次数；仅非零时写"
+    },
+    "req_failed": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "本窗口失败次数；仅非零时写"
+    },
+    "req_aborted": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "本窗口被中断次数；仅非零时写"
+    },
+    "window_ms": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "用量窗口时长：窗口结束减去该键首个调用"
+    },
+    "calls": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "进程内累计调用次数"
+    },
+    "delta_in": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "相对上次上报的输入 Token 增量"
+    },
+    "delta_out": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "相对上次上报的输出 Token 增量"
+    },
+    "delta_calls": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "相对上次上报的调用次数增量"
+    },
+    "source": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "对账来源，固定为 llm"
+    },
+    "duration_ms": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "会话从创建到销毁的毫秒数"
+    },
+    "turns": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "会话轮次数"
+    },
+    "close_reason": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "会话关闭原因"
+    },
+    "first_token_ms": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "首个响应 Token 距本轮开始的毫秒数"
+    },
+    "time_since_create_ms": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "距会话创建的毫秒数"
+    },
+    "purpose": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "调用用途分类"
+    },
+    "status": {
+      "type": "string",
+      "scope": "optional",
+      "semantics": "单次调用结果"
+    },
+    "request_duration_ms": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "单次请求耗时，毫秒"
+    },
+    "billing_tokens_in": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "进程内累计输入 Token（含缓存）"
+    },
+    "billing_tokens_out": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "进程内累计输出 Token"
+    },
+    "billing_cache_read": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "进程内累计缓存读取 Token"
+    },
+    "billing_cache_write": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "进程内累计缓存写入 Token"
+    },
+    "request_tokens_in": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "单次请求输入 Token（含缓存）"
+    },
+    "request_tokens_out": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "单次请求的输出 Token"
+    },
+    "request_cache_read": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "单次请求的缓存读取 Token"
+    },
+    "request_cache_write": {
+      "type": "long",
+      "scope": "optional",
+      "semantics": "单次请求的缓存写入 Token"
+    }
+  },
+  "events": {
+    "app_launch": {
+      "owner": "host",
+      "required": [
+        "launch_type",
+        "launch_ms",
+        "first_install"
+      ],
+      "optional": [
+        "install_age_days",
+        "engine_pid",
+        "engine_started_at",
+        "dropped_count"
+      ],
+      "enums": {
+        "launch_type": [
+          "cold",
+          "warm"
+        ],
+        "host": [
+          "vscode",
+          "jetbrains",
+          "other"
+        ],
+        "device_scope": [
+          "shared",
+          "host"
+        ]
+      }
+    },
+    "periodic": {
+      "owner": "host",
+      "required": [
+        "period_start",
+        "period_end",
+        "foreground_ms"
+      ],
+      "optional": [
+        "engine_pid",
+        "engine_started_at",
+        "dropped_count",
+        "locale"
+      ],
+      "enums": {
+        "host": [
+          "vscode",
+          "jetbrains",
+          "other"
+        ],
+        "device_scope": [
+          "shared",
+          "host"
+        ]
+      }
+    },
+    "heartbeat": {
+      "owner": "host",
+      "required": [
+        "window_count",
+        "focused_count",
+        "machine_active"
+      ],
+      "optional": [
+        "engine_pid",
+        "engine_started_at",
+        "dropped_count"
+      ],
+      "enums": {
+        "machine_active": [
+          "0",
+          "1"
+        ],
+        "host": [
+          "vscode",
+          "jetbrains",
+          "other"
+        ],
+        "device_scope": [
+          "shared",
+          "host"
+        ]
+      }
+    },
+    "session_create": {
+      "owner": "host",
+      "required": [
+        "entry",
+        "with_context",
+        "session_id"
+      ],
+      "optional": [
+        "context_count",
+        "engine_pid",
+        "engine_started_at",
+        "dropped_count"
+      ],
+      "enums": {
+        "entry": [
+          "sidebar_button",
+          "command_palette",
+          "keybinding",
+          "editor_context_menu",
+          "explorer_context_menu",
+          "drag_drop",
+          "floating_button",
+          "other"
+        ],
+        "with_context": [
+          "0",
+          "1"
+        ],
+        "host": [
+          "vscode",
+          "jetbrains",
+          "other"
+        ],
+        "device_scope": [
+          "shared",
+          "host"
+        ]
+      }
+    },
+    "context_attach": {
+      "owner": "host",
+      "required": [
+        "entry",
+        "attach_count",
+        "session_id"
+      ],
+      "optional": [
+        "engine_pid",
+        "engine_started_at",
+        "dropped_count"
+      ],
+      "enums": {
+        "entry": [
+          "sidebar_button",
+          "command_palette",
+          "keybinding",
+          "editor_context_menu",
+          "explorer_context_menu",
+          "drag_drop",
+          "floating_button",
+          "other"
+        ],
+        "host": [
+          "vscode",
+          "jetbrains",
+          "other"
+        ],
+        "device_scope": [
+          "shared",
+          "host"
+        ]
+      }
+    },
+    "engine_restart": {
+      "owner": "host",
+      "required": [
+        "restart_reason",
+        "restart_ms",
+        "restart_ok"
+      ],
+      "optional": [
+        "fail_stage",
+        "engine_pid",
+        "engine_started_at",
+        "dropped_count"
+      ],
+      "enums": {
+        "restart_reason": [
+          "manual",
+          "crash_recovery",
+          "update",
+          "config_change",
+          "other"
+        ],
+        "fail_stage": [
+          "spawn",
+          "handshake",
+          "ready",
+          "other"
+        ],
+        "restart_ok": [
+          "0",
+          "1"
+        ],
+        "host": [
+          "vscode",
+          "jetbrains",
+          "other"
+        ],
+        "device_scope": [
+          "shared",
+          "host"
+        ]
+      }
+    },
+    "engine_lost": {
+      "owner": "host",
+      "required": [
+        "lost_reason",
+        "lost_after_ms"
+      ],
+      "optional": [
+        "session_id",
+        "engine_pid",
+        "engine_started_at",
+        "dropped_count"
+      ],
+      "enums": {
+        "lost_reason": [
+          "attach_failed",
+          "stream_closed",
+          "port_unreachable",
+          "other"
+        ],
+        "host": [
+          "vscode",
+          "jetbrains",
+          "other"
+        ],
+        "device_scope": [
+          "shared",
+          "host"
+        ]
+      }
+    },
+    "engine_stop": {
+      "owner": "host",
+      "required": [
+        "stop_cause",
+        "uptime_ms"
+      ],
+      "optional": [
+        "open_sessions",
+        "engine_pid",
+        "engine_started_at",
+        "dropped_count"
+      ],
+      "enums": {
+        "stop_cause": [
+          "last_window",
+          "host_quit",
+          "manual",
+          "crash",
+          "other"
+        ],
+        "host": [
+          "vscode",
+          "jetbrains",
+          "other"
+        ],
+        "device_scope": [
+          "shared",
+          "host"
+        ]
+      }
+    },
+    "uncaught_error": {
+      "owner": "host",
+      "required": [
+        "error_type",
+        "error_module",
+        "fatal"
+      ],
+      "optional": [
+        "stack_digest",
+        "engine_pid",
+        "engine_started_at",
+        "dropped_count"
+      ],
+      "enums": {
+        "error_module": [
+          "webview",
+          "engine",
+          "extension_host",
+          "storage",
+          "network",
+          "other"
+        ],
+        "fatal": [
+          "0",
+          "1"
+        ],
+        "host": [
+          "vscode",
+          "jetbrains",
+          "other"
+        ],
+        "device_scope": [
+          "shared",
+          "host"
+        ]
+      }
+    },
+    "usage_tick": {
+      "owner": "engine",
+      "required": [
+        "session_id",
+        "provider",
+        "provider_kind",
+        "model",
+        "tokens_in",
+        "tokens_out",
+        "cache_read",
+        "cache_write",
+        "requests",
+        "window_ms",
+        "engine_pid"
+      ],
+      "optional": [
+        "req_ok",
+        "req_failed",
+        "req_aborted",
+        "engine_started_at",
+        "dropped_count"
+      ],
+      "enums": {
+        "provider_kind": [
+          "official",
+          "custom",
+          "unknown"
+        ],
+        "launcher_host": [
+          "vscode",
+          "jetbrains",
+          "other"
+        ],
+        "device_scope": [
+          "shared",
+          "host"
+        ]
+      }
+    },
+    "billing_tick": {
+      "owner": "engine",
+      "required": [
+        "model",
+        "billing_tokens_in",
+        "billing_tokens_out",
+        "billing_cache_read",
+        "billing_cache_write",
+        "calls",
+        "delta_in",
+        "delta_out",
+        "delta_calls",
+        "source",
+        "engine_pid"
+      ],
+      "optional": [
+        "provider",
+        "provider_kind",
+        "engine_started_at",
+        "dropped_count"
+      ],
+      "enums": {
+        "source": [
+          "llm"
+        ],
+        "provider_kind": [
+          "official",
+          "custom",
+          "unknown"
+        ],
+        "launcher_host": [
+          "vscode",
+          "jetbrains",
+          "other"
+        ],
+        "device_scope": [
+          "shared",
+          "host"
+        ]
+      }
+    },
+    "session_closed": {
+      "owner": "engine",
+      "required": [
+        "session_id",
+        "duration_ms",
+        "turns",
+        "close_reason"
+      ],
+      "optional": [
+        "engine_pid",
+        "engine_started_at",
+        "dropped_count"
+      ],
+      "enums": {
+        "close_reason": [
+          "idle",
+          "window_closed",
+          "manual",
+          "other"
+        ],
+        "launcher_host": [
+          "vscode",
+          "jetbrains",
+          "other"
+        ],
+        "device_scope": [
+          "shared",
+          "host"
+        ]
+      }
+    },
+    "first_response": {
+      "owner": "engine",
+      "required": [
+        "model",
+        "first_token_ms",
+        "session_id"
+      ],
+      "optional": [
+        "provider",
+        "time_since_create_ms",
+        "engine_pid",
+        "engine_started_at",
+        "dropped_count",
+        "provider_kind"
+      ],
+      "enums": {
+        "launcher_host": [
+          "vscode",
+          "jetbrains",
+          "other"
+        ],
+        "device_scope": [
+          "shared",
+          "host"
+        ],
+        "provider_kind": [
+          "official",
+          "custom",
+          "unknown"
+        ]
+      }
+    },
+    "usage_request": {
+      "owner": "engine",
+      "required": [
+        "model",
+        "status"
+      ],
+      "optional": [
+        "provider",
+        "provider_kind",
+        "purpose",
+        "session_id",
+        "request_duration_ms",
+        "first_token_ms",
+        "engine_pid",
+        "engine_started_at",
+        "dropped_count",
+        "request_tokens_in",
+        "request_tokens_out",
+        "request_cache_read",
+        "request_cache_write"
+      ],
+      "enums": {
+        "status": [
+          "ok",
+          "failed",
+          "aborted"
+        ],
+        "provider_kind": [
+          "official",
+          "custom",
+          "unknown"
+        ],
+        "launcher_host": [
+          "vscode",
+          "jetbrains",
+          "other"
+        ],
+        "device_scope": [
+          "shared",
+          "host"
+        ]
+      }
+    }
+  },
+  "denylist": [
+    "代码内容",
+    "对话内容",
+    "文件路径",
+    "URL 全文",
+    "窗口标题"
+  ],
+  "server_metadata": {
+    "__tag____client_ip__": "接收端自动记录来源公网 IP，仅用于地区归属，留存随主题",
+    "__time__": "接收端自动记录的落库时刻"
+  }
+}

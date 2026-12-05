@@ -1,0 +1,26 @@
+# Dependencies and package manager caches.
+node_modules/
+.npm-cache/
+
+# Build outputs: bundler output, packaged VSIXs, and test bundles.
+dist/
+artifacts/
+.tmp/
+plugins/dsh-studio-for-vscode-page/lib/client.js
+
+# The telemetry endpoint is injected at build time; the local value never enters the repo.
+.env
+.env.*
+
+# Everything under .vscode/ is local run state (isolated profiles, extensions, caches)
+# except the shared launch and task definitions.
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Editor and OS noise.
+.DS_Store
+._*
+Thumbs.db
+*.log
+*.vsix

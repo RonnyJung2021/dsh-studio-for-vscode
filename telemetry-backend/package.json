@@ -1,0 +1,14 @@
+{
+  "name": "dsh-studio-telemetry-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "引擎侧埋点插件：只监听 session/event 与 llm/stream，只发数字与枚举",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js"
+  },
+  "files": [
+    "lib"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "artifacts": [
+    {
+      "id": "dsh-studio-for-jetbrains-page",
+      "kind": "page-plugin",
+      "dest": "plugins/dsh-studio-for-jetbrains-page",
+      "source": {
+        "repo": "dsh-studio-for-jetbrains",
+        "commit": "b0952d5bc5bb8b7106ab2d87b653b10d0acdfa57",
+        "commitSubject": "v0.1.0",
+        "path": "src/main/resources/page",
+        "packageVersion": "0.1.0"
+      },
+      "files": [
+        {
+          "path": "lib/client.js",
+          "bytes": 20196,
+          "sha256": "28db1c76d1d84ebcf3766ed77a33eb5de0ecc44fbd700b55251af657b578c8a4"
+        },
+        {
+          "path": "lib/index.js",
+          "bytes": 120,
+          "sha256": "9609fca26e7b7ee6989400c631b7b08bef4fdd92af4cfa4a24ea32c4418afa94"
+        },
+        {
+          "path": "package.json",
+          "bytes": 479,
+          "sha256": "20d4ef0e1b9fa946d165aca60378e2a67c61689a67b466f1ca6b4b3a201d497d"
+        }
+      ],
+      "treeHash": "2810703484132a197acc236a1a1cc07cdb50f75f8aa87281cc57f5ba4eda1ae9"
+    }
+  ]
+}

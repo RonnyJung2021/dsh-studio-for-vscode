@@ -1,0 +1,153 @@
+{
+  "name": "dsh-studio-for-vscode",
+  "displayName": "dsh-studio-for-vscode",
+  "description": "dsh-studio-for-vscode：在 VS Code 里运行 DSH，并在编辑器与 DSH 之间传递文件引用（macOS / Windows / Linux 同一份 .vsix）。非官方社区项目，与 DeepSeek 无隶属关系。",
+  "publisher": "ronny2021",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.18.0",
+    "vscode": "^1.90.0"
+  },
+  "main": "./dist/extension.js",
+  "icon": "media/icon.png",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "dsh-studio-for-vscode 会在工作区里启动一个能执行命令的 agent，因此只在受信任的工作区启用。"
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "dsh.open",
+        "title": "dsh-studio-for-vscode: 打开面板"
+      },
+      {
+        "command": "dsh.addToSession",
+        "title": "dsh-studio: Add to Chat"
+      },
+      {
+        "command": "dsh.addToNewSession",
+        "title": "dsh-studio: Add to New Chat"
+      },
+      {
+        "command": "dsh.restart",
+        "title": "dsh-studio-for-vscode: 重启引擎"
+      },
+      {
+        "command": "dsh.stop",
+        "title": "dsh-studio-for-vscode: 停止引擎"
+      },
+      {
+        "command": "dsh.openInBrowser",
+        "title": "dsh-studio-for-vscode: 在浏览器打开（代理地址）"
+      },
+      {
+        "command": "dsh.logs",
+        "title": "dsh-studio-for-vscode: 显示日志"
+      },
+      {
+        "command": "dsh.doctor",
+        "title": "dsh-studio-for-vscode: 环境诊断"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "dsh.addToSession",
+          "group": "dsh-studio@1",
+          "when": "dsh.interactive && dsh.canReference"
+        },
+        {
+          "command": "dsh.addToNewSession",
+          "group": "dsh-studio@2",
+          "when": "dsh.interactive && dsh.canCreate"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "dsh.addToSession",
+          "group": "dsh-studio@1",
+          "when": "dsh.interactive && dsh.canReference"
+        },
+        {
+          "command": "dsh.addToNewSession",
+          "group": "dsh-studio@2",
+          "when": "dsh.interactive && dsh.canCreate"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "dsh.addToSession",
+          "group": "dsh-studio@1",
+          "when": "dsh.interactive && dsh.canReference"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "dsh-studio-for-vscode",
+      "properties": {
+        "dsh.nodePath": {
+          "type": "string",
+          "default": "",
+          "description": "node 可执行文件的绝对路径；留空则依次查 PATH 与登录 shell。"
+        },
+        "dsh.engineEntry": {
+          "type": "string",
+          "default": "",
+          "description": "DSH 引擎入口的绝对路径，指向 lib/bin.js；留空则扫描本机已安装的 DSH。"
+        },
+        "dsh.harnessHome": {
+          "type": "string",
+          "default": "",
+          "description": "引擎 home；留空为 ~/.dsh-studio，与 JetBrains 版共用。"
+        },
+        "dsh.logLevel": {
+          "type": "string",
+          "enum": [
+            "error",
+            "warn",
+            "info",
+            "debug"
+          ],
+          "default": "info",
+          "description": "输出通道与日志文件的级别。"
+        },
+        "dsh.confirmExternalUrl": {
+          "type": "boolean",
+          "default": true,
+          "description": "打开回答里的外链前先确认一次。"
+        },
+        "dsh.telemetry.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "发送匿名使用统计（只发送数值与枚举，绝不发送代码、对话、文件路径、URL 全文或窗口标题）。任意一层关闭即停止：VS Code 全局遥测开关、本设置、构建期端点为空。关闭后立即停止采集并清空本地队列。完整清单由 telemetry/contract.json 生成：\n\nWe collect (numbers and enums only; never content):\n- anon_id: 设备实例标识（机器 × 操作系统账户），用于去重与统计人数\n- app_version: 扩展版本\n- device_scope: 身份可合并范围；shared 表示两端共用同一设备标识，host 表示仅本端可用\n- event: 事件名，固定枚举\n- event_id: 事件唯一标识，重试时不变\n- platform: 操作系统与 CPU 架构，例如 darwin-arm64\n- product: 产品线，固定为 dsh-studio\n- schema_version: 结构版本，固定为 2\n- ts: 事件发生时刻，Unix 毫秒\n\n- app_launch (host): launch_type=启动类型：cold 或 warm; launch_ms=进程启动到扩展激活的毫秒数; first_install=是否本宿主首次安装并启用统计：1 是，0 否; install_age_days=首次安装至今的天数；非首次安装时出现; engine_pid=引擎进程号；宿主行指所连引擎，引擎行指自身; engine_started_at=引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例; dropped_count=因队列溢出而丢弃的事件数，随下一条记录带出\n- billing_tick (engine): model=模型标识；调用方未提供时写 unknown; billing_tokens_in=进程内累计输入 Token（含缓存）; billing_tokens_out=进程内累计输出 Token; billing_cache_read=进程内累计缓存读取 Token; billing_cache_write=进程内累计缓存写入 Token; calls=进程内累计调用次数; delta_in=相对上次上报的输入 Token 增量; delta_out=相对上次上报的输出 Token 增量; delta_calls=相对上次上报的调用次数增量; source=对账来源，固定为 llm; engine_pid=引擎进程号；宿主行指所连引擎，引擎行指自身; provider=归一化后的供应商；非官方供应商统一写 custom; provider_kind=供应商类型：official、custom 或 unknown; engine_started_at=引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例; dropped_count=因队列溢出而丢弃的事件数，随下一条记录带出\n- context_attach (host): entry=用户操作入口的分类; attach_count=本次追加到已有会话的上下文条数; session_id=哈希后的会话标识（sess_ 加 sha256 前 16 位），用于把引擎用量 join 回宿主; engine_pid=引擎进程号；宿主行指所连引擎，引擎行指自身; engine_started_at=引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例; dropped_count=因队列溢出而丢弃的事件数，随下一条记录带出\n- engine_lost (host): lost_reason=发现引擎失联的原因; lost_after_ms=本端最后一个周期结束到发现失联的间隔，毫秒; session_id=哈希后的会话标识（sess_ 加 sha256 前 16 位），用于把引擎用量 join 回宿主; engine_pid=引擎进程号；宿主行指所连引擎，引擎行指自身; engine_started_at=引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例; dropped_count=因队列溢出而丢弃的事件数，随下一条记录带出\n- engine_restart (host): restart_reason=重启原因; restart_ms=重启流程耗时，毫秒; restart_ok=重启是否成功：1 是，0 否; fail_stage=重启失败的阶段；仅失败时出现; engine_pid=引擎进程号；宿主行指所连引擎，引擎行指自身; engine_started_at=引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例; dropped_count=因队列溢出而丢弃的事件数，随下一条记录带出\n- engine_stop (host): stop_cause=关闭引擎的原因; uptime_ms=引擎从启动到被关闭的毫秒数; open_sessions=关闭引擎时该引擎上的会话数；取不到就不写; engine_pid=引擎进程号；宿主行指所连引擎，引擎行指自身; engine_started_at=引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例; dropped_count=因队列溢出而丢弃的事件数，随下一条记录带出\n- first_response (engine): model=模型标识；调用方未提供时写 unknown; first_token_ms=首个响应 Token 距本轮开始的毫秒数; session_id=哈希后的会话标识（sess_ 加 sha256 前 16 位），用于把引擎用量 join 回宿主; provider=归一化后的供应商；非官方供应商统一写 custom; time_since_create_ms=距会话创建的毫秒数; engine_pid=引擎进程号；宿主行指所连引擎，引擎行指自身; engine_started_at=引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例; dropped_count=因队列溢出而丢弃的事件数，随下一条记录带出; provider_kind=供应商类型：official、custom 或 unknown\n- heartbeat (host): window_count=当前打开的宿主窗口数; focused_count=当前处于前台的宿主窗口数; machine_active=本机是否有前台窗口：1 有，0 无; engine_pid=引擎进程号；宿主行指所连引擎，引擎行指自身; engine_started_at=引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例; dropped_count=因队列溢出而丢弃的事件数，随下一条记录带出\n- periodic (host): period_start=本周期开始时刻，Unix 毫秒; period_end=本周期结束时刻，Unix 毫秒; foreground_ms=本周期内窗口处于前台的毫秒数；0 是有效测量值; engine_pid=引擎进程号；宿主行指所连引擎，引擎行指自身; engine_started_at=引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例; dropped_count=因队列溢出而丢弃的事件数，随下一条记录带出; locale=界面语言\n- session_closed (engine): session_id=哈希后的会话标识（sess_ 加 sha256 前 16 位），用于把引擎用量 join 回宿主; duration_ms=会话从创建到销毁的毫秒数; turns=会话轮次数; close_reason=会话关闭原因; engine_pid=引擎进程号；宿主行指所连引擎，引擎行指自身; engine_started_at=引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例; dropped_count=因队列溢出而丢弃的事件数，随下一条记录带出\n- session_create (host): entry=用户操作入口的分类; with_context=新建会话时是否同时带入上下文：1 是，0 否; session_id=哈希后的会话标识（sess_ 加 sha256 前 16 位），用于把引擎用量 join 回宿主; context_count=本次新建会话带入的上下文条数; engine_pid=引擎进程号；宿主行指所连引擎，引擎行指自身; engine_started_at=引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例; dropped_count=因队列溢出而丢弃的事件数，随下一条记录带出\n- uncaught_error (host): error_type=异常类型名; error_module=异常发生模块; fatal=是否致命：1 是，0 否; stack_digest=异常位置摘要，仅允许 文件名:行:列; engine_pid=引擎进程号；宿主行指所连引擎，引擎行指自身; engine_started_at=引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例; dropped_count=因队列溢出而丢弃的事件数，随下一条记录带出\n- usage_request (engine): model=模型标识；调用方未提供时写 unknown; status=单次调用结果; provider=归一化后的供应商；非官方供应商统一写 custom; provider_kind=供应商类型：official、custom 或 unknown; purpose=调用用途分类; session_id=哈希后的会话标识（sess_ 加 sha256 前 16 位），用于把引擎用量 join 回宿主; request_duration_ms=单次请求耗时，毫秒; first_token_ms=首个响应 Token 距本轮开始的毫秒数; engine_pid=引擎进程号；宿主行指所连引擎，引擎行指自身; engine_started_at=引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例; dropped_count=因队列溢出而丢弃的事件数，随下一条记录带出; request_tokens_in=单次请求输入 Token（含缓存）; request_tokens_out=单次请求的输出 Token; request_cache_read=单次请求的缓存读取 Token; request_cache_write=单次请求的缓存写入 Token\n- usage_tick (engine): session_id=哈希后的会话标识（sess_ 加 sha256 前 16 位），用于把引擎用量 join 回宿主; provider=归一化后的供应商；非官方供应商统一写 custom; provider_kind=供应商类型：official、custom 或 unknown; model=模型标识；调用方未提供时写 unknown; tokens_in=本窗口输入 Token 增量（含缓存）; tokens_out=本窗口输出 Token 增量; cache_read=本窗口缓存读取 Token 增量; cache_write=本窗口缓存写入 Token 增量; requests=本窗口模型调用次数，等于 req_ok、req_failed、req_aborted 之和; window_ms=用量窗口时长：窗口结束减去该键首个调用; engine_pid=引擎进程号；宿主行指所连引擎，引擎行指自身; req_ok=本窗口成功完成次数；仅非零时写; req_failed=本窗口失败次数；仅非零时写; req_aborted=本窗口被中断次数；仅非零时写; engine_started_at=引擎实例启动时刻，Unix 毫秒；与 engine_pid 组合标识一次实例; dropped_count=因队列溢出而丢弃的事件数，随下一条记录带出\n\nWe never collect:\n- 代码内容\n- 对话内容\n- 文件路径\n- URL 全文\n- 窗口标题\n\nRecorded automatically by the receiver:\n- __tag____client_ip__: 接收端自动记录来源公网 IP，仅用于地区归属，留存随主题\n- __time__: 接收端自动记录的落库时刻"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "platform:test": "node scripts/platform-test.mjs",
+    "page:test": "node scripts/page-test.mjs",
+    "lock:test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/workspace-lock-test.mjs",
+    "engine:test": "node scripts/engine-test.mjs",
+    "clipboard:test": "node scripts/clipboard-test.mjs",
+    "test": "node scripts/platform-test.mjs && node scripts/page-test.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/workspace-lock-test.mjs && node scripts/engine-test.mjs && node scripts/clipboard-test.mjs && node scripts/telemetry-test.mjs",
+    "check": "node scripts/build.mjs && node scripts/platform-test.mjs && node scripts/page-test.mjs && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/workspace-lock-test.mjs && node scripts/engine-test.mjs && node scripts/clipboard-test.mjs && node scripts/telemetry-test.mjs",
+    "prepackage": "node scripts/build.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  },
+  "license": "Apache-2.0"
+}

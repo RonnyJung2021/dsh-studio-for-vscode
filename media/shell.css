@@ -1,0 +1,228 @@
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--vscode-foreground);
+  background: var(--vscode-editor-background);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size, 13px);
+}
+
+.toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 34px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
+  background: var(--vscode-titleBar-activeBackground, var(--vscode-editor-background));
+  user-select: none;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.toolbar-left {
+  flex: 1 1 auto;
+}
+
+.toolbar-right {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+/* 运行状态徽标：内容与分组对齐 JetBrains 版（徽标在最左，页面类操作跟在其后）。 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  height: 24px;
+  margin: 0 6px 0 2px;
+  padding: 0 2px;
+  color: var(--vscode-foreground);
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+
+.badge-svg {
+  display: none;
+  width: 14px;
+  height: 14px;
+}
+
+.badge[data-tone='ok'] {
+  color: var(--vscode-charts-green, #89d185);
+}
+
+.badge[data-tone='warn'] {
+  color: var(--vscode-charts-yellow, #cca700);
+}
+
+.badge[data-tone='error'] {
+  color: var(--vscode-charts-red, #f14c4c);
+}
+
+.badge[data-tone='idle'] {
+  color: var(--vscode-descriptionForeground, var(--vscode-foreground));
+}
+
+.badge[data-tone='ok'] .icon-ok,
+.badge[data-tone='warn'] .icon-warn,
+.badge[data-tone='error'] .icon-error,
+.badge[data-tone='idle'] .icon-idle {
+  display: block;
+}
+
+.badge-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--vscode-foreground);
+}
+
+.badge[data-tone='warn'] .badge-text,
+.badge[data-tone='error'] .badge-text,
+.badge[data-tone='ok'] .badge-text {
+  color: var(--vscode-foreground);
+}
+
+.toolbar[data-phase='starting'] .badge .icon-warn,
+.toolbar[data-phase='stopping'] .badge .icon-warn {
+  animation: dsh-spin 1s linear infinite;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.35));
+  border-radius: 4px;
+  background: transparent;
+  color: var(--vscode-icon-foreground, var(--vscode-foreground));
+  cursor: pointer;
+}
+
+.icon-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-button:hover {
+  background: var(--vscode-toolbar-hoverBackground, rgba(90, 93, 94, 0.31));
+}
+
+.icon-button:active {
+  background: var(--vscode-toolbar-activeBackground, rgba(99, 102, 103, 0.31));
+}
+
+.icon-button:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder, #007fd4);
+  outline-offset: -1px;
+}
+
+.icon-button[hidden] {
+  display: none;
+}
+
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+  background: transparent;
+}
+
+.icon-button.icon-danger {
+  color: var(--vscode-errorForeground, #f14c4c);
+}
+
+#stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--vscode-editor-background);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  color: var(--vscode-descriptionForeground, var(--vscode-foreground));
+}
+
+.placeholder p {
+  margin: 0;
+  max-width: 420px;
+  line-height: 1.6;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--vscode-progressBar-background, #3794ff);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: dsh-spin 0.9s linear infinite;
+}
+
+@keyframes dsh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
