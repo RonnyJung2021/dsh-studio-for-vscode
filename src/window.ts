@@ -896,7 +896,6 @@ export class StudioWindow implements vscode.Disposable {
 
   private renderStatus(): void {
     const bridgeState = this.bridge?.state() ?? 'idle'
-    const shared = this.attached
     const missing = this.prereq.kind !== 'ready'
     const unresponsive = bridgeState === 'unavailable'
 
@@ -905,7 +904,7 @@ export class StudioWindow implements vscode.Disposable {
     } else {
       const label =
         this.phase === 'ready'
-          ? `运行中${shared ? ' · 共享' : ''}${unresponsive ? ' · 未响应' : ''}`
+          ? `运行中${unresponsive ? ' · 未响应' : ''}`
           : this.phase === 'starting'
             ? '启动中'
             : this.phase === 'stopping'
