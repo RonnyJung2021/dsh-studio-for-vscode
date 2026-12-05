@@ -1,10 +1,10 @@
 {
   "name": "dsh-studio-for-vscode",
   "displayName": "DSH Studio",
-  "description": "dsh-studio-for-vscode：在 VS Code 里运行 DSH，并在编辑器与 DSH 之间传递文件引用（macOS / Windows / Linux 同一份 .vsix）。非官方社区项目，与 DeepSeek 无隶属关系。",
+  "description": "dsh-studio-for-vscode：在 VS Code 里运行 DeepSeek Harness（DSH），并在编辑器与 DSH 之间传递文件引用（macOS / Windows / Linux 同一份 .vsix）。非官方社区项目，与 DeepSeek 无隶属关系。",
   "publisher": "ronny2021",
   "repository": "https://github.com/RonnyJung2021/dsh-studio-for-vscode",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "engines": {
     "node": ">=22.18.0",
     "vscode": "^1.90.0"
@@ -158,5 +158,26 @@
     "esbuild": "^0.24.0",
     "typescript": "^5.7.0"
   },
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek",
+    "deepseek harness",
+    "deepseek-harness",
+    "ai",
+    "ai agent",
+    "ai coding agent",
+    "coding agent",
+    "chat",
+    "code assistant",
+    "harness",
+    "ai chat",
+    "coding assistant",
+    "side panel",
+    "developer tools"
+  ]
 }
