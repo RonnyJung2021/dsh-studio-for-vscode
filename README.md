@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="media/icon.png" alt="dsh-studio-for-vscode" width="96">
+  <img src="https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/media/icon.png" alt="dsh-studio-for-vscode" width="96">
 </p>
 
 <h1 align="center">dsh-studio-for-vscode</h1>
@@ -7,7 +7,7 @@
 <p align="center"><em>将 DeepSeek Harness（DSH）集成至 VS Code：编辑器中的文件与选区可直接转为会话引用，会话中的文件链接亦可定位回源码。</em></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.5-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-0.1.6-blue" alt="version">
   <img src="https://img.shields.io/badge/VS%20Code-%E2%89%A5%201.90-007ACC" alt="VS Code">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey" alt="platform">
   <img src="https://img.shields.io/badge/tests-191%20passing-brightgreen" alt="tests">
@@ -16,50 +16,50 @@
 
 <p align="center">中文 | <a href="README.en.md">English</a></p>
 <p align="center">
-  <img src="assets/hero-panel.webp" alt="在 VS Code 中打开的 DSH 面板">
+  <img src="https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/hero-panel.webp" alt="在 VS Code 中打开的 DSH 面板">
 </p>
 
 ## 功能
 
 ### 项目锁定
 
-![工作区固定到当前 IDE 项目](assets/features/project-lock.jpg)
+![工作区固定到当前 IDE 项目](https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/features/project-lock.jpg)
 
 面板仅保留当前 IDE 项目的工作区，其余工作区及其会话整体隐藏；「添加工作区」与工作区切换器置灰，避免误切换至其他项目。
 
 ### 多个入口打开面板
 
-![编辑器标签栏的 DSH 按钮与状态栏的 DSH-Studio](assets/features/panel-entry-points.jpg)
+![编辑器标签栏的 DSH 按钮与状态栏的 DSH-Studio](https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/features/panel-entry-points.jpg)
 
 面板可从编辑器标签栏的 DSH 按钮、状态栏右下角的 **DSH-Studio** 以及命令面板（`dsh-studio-for-vscode: 打开面板`）打开或聚焦；打开受信任项目时面板会自动出现。
 
 ### 资源管理器右键加入会话
 
-![在资源管理器右键加入当前会话或新建会话](assets/features/explorer-add-to-chat.jpg)
+![在资源管理器右键加入当前会话或新建会话](https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/features/explorer-add-to-chat.jpg)
 
 在资源管理器右键，可 **Add to Chat** 加入当前会话，也可 **Add to New Chat** 直接新建会话并带入引用；文件与文件夹均支持，文件夹按整目录引用。
 
 ### 会话链接直达编辑器
 
-![DSH 回答中的文件链接点击后在编辑器中打开](assets/features/chat-link-to-editor.jpg)
+![DSH 回答中的文件链接点击后在编辑器中打开](https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/features/chat-link-to-editor.jpg)
 
 DSH 回答中的文件路径、引用条目与工具调用行均可点击，点击后在 VS Code 中打开对应文件并定位至行列。宿主拒绝该请求时，回退至页面内置预览，并在控制台输出原因。
 
 ### 选区引用携带行号范围
 
-![选中段落后右键加入，引用为 README.md:15-15](assets/features/selection-add-to-chat.jpg)
+![选中段落后右键加入，引用为 README.md:15-15](https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/features/selection-add-to-chat.jpg)
 
 选中代码段或段落后再右键加入，引用会携带行号范围（如 `README.md:15-15`），仅将选中的内容带入上下文，比引用整个文件更聚焦。
 
 ### 编辑器右键加入会话
 
-![在编辑器正文或标签页右键选择 dsh-studio: Add to Chat](assets/features/editor-add-to-chat.jpg)
+![在编辑器正文或标签页右键选择 dsh-studio: Add to Chat](https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/features/editor-add-to-chat.jpg)
 
 在编辑器正文或标签页右键，选择 **dsh-studio: Add to Chat**，当前文件即作为引用条目加入会话输入框，无需复制路径或在窗口之间切换。
 
 ### 面板布局随需调整
 
-![面板放置在编辑器右侧或下方](assets/features/panel-layout.jpg)
+![面板放置在编辑器右侧或下方](https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/features/panel-layout.jpg)
 
 面板是标准编辑器 Webview，可置于编辑器右侧、下方或独立编辑器组，行为与 VS Code 的分屏和拖动一致；调整布局不会中断引擎或会话。
 

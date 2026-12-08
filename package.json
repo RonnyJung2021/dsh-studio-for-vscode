@@ -4,7 +4,7 @@
   "description": "dsh-studio-for-vscode：在 VS Code 里运行 DeepSeek Harness（DSH），并在编辑器与 DSH 之间传递文件引用（macOS / Windows / Linux 同一份 .vsix）。非官方社区项目，与 DeepSeek 无隶属关系。",
   "publisher": "ronny2021",
   "repository": "https://github.com/RonnyJung2021/dsh-studio-for-vscode",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "engines": {
     "node": ">=22.18.0",
     "vscode": "^1.90.0"

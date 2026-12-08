@@ -6,6 +6,7 @@ fixtures/**
 test/**
 node_modules/**
 .npm-cache/**
+.tmp/**
 vendor.json
 tsconfig.json
 **/*.ts

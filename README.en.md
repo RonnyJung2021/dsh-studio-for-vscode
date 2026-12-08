@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="media/icon.png" alt="dsh-studio-for-vscode" width="96">
+  <img src="https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/media/icon.png" alt="dsh-studio-for-vscode" width="96">
 </p>
 
 <h1 align="center">dsh-studio-for-vscode</h1>
@@ -7,7 +7,7 @@
 <p align="center"><em>DSH (DeepSeek Harness) inside VS Code: files and selections in the editor become chat references, and file links in the chat resolve back to the source.</em></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.5-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-0.1.6-blue" alt="version">
   <img src="https://img.shields.io/badge/VS%20Code-%E2%89%A5%201.90-007ACC" alt="VS Code">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey" alt="platform">
   <img src="https://img.shields.io/badge/tests-191%20passing-brightgreen" alt="tests">
@@ -16,50 +16,50 @@
 
 <p align="center">English | <a href="README.md">中文</a></p>
 <p align="center">
-  <img src="assets/hero-panel.webp" alt="The DSH panel open inside VS Code">
+  <img src="https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/hero-panel.webp" alt="The DSH panel open inside VS Code">
 </p>
 
 ## Features
 
 ### Pinned workspace
 
-![The workspace list locked to the current IDE project](assets/features/project-lock.jpg)
+![The workspace list locked to the current IDE project](https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/features/project-lock.jpg)
 
 Only the current IDE project stays in the left workspace list; every other workspace and its sessions are hidden. "Add workspace" and the workspace switcher are disabled to prevent switching to another project by mistake.
 
 ### Open the panel from several places
 
-![The DSH button in the editor title bar and the DSH-Studio status bar item](assets/features/panel-entry-points.jpg)
+![The DSH button in the editor title bar and the DSH-Studio status bar item](https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/features/panel-entry-points.jpg)
 
 Open or focus the panel from the DSH button in the editor title bar, the **DSH-Studio** status bar item, or the command palette (`dsh-studio-for-vscode: 打开面板`); opening a trusted project also shows it automatically.
 
 ### Add files and folders from the explorer
 
-![Add to Chat or Add to New Chat from the explorer](assets/features/explorer-add-to-chat.jpg)
+![Add to Chat or Add to New Chat from the explorer](https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/features/explorer-add-to-chat.jpg)
 
 Right-click in the explorer to **Add to Chat** into the current session or **Add to New Chat** to create a session that already carries the reference. Files and folders are supported; a folder is referenced as a whole.
 
 ### File links open in the editor
 
-![A file link in an answer opens in VS Code](assets/features/chat-link-to-editor.jpg)
+![A file link in an answer opens in VS Code](https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/features/chat-link-to-editor.jpg)
 
 File paths, reference chips, and tool-call lines in a DSH answer are clickable: they open in VS Code at the corresponding line and column. If the host rejects the request, the page falls back to its built-in preview and logs the reason to the console.
 
 ### Selections keep their line range
 
-![A selection becomes README.md:15-15](assets/features/selection-add-to-chat.jpg)
+![A selection becomes README.md:15-15](https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/features/selection-add-to-chat.jpg)
 
 Select code or text, then right-click and choose **Add to Chat**; the reference carries the line range (for example `README.md:15-15`), so only the selected lines enter the context.
 
 ### Add the current file from the editor
 
-![Right-click a file's tab and choose dsh-studio: Add to Chat](assets/features/editor-add-to-chat.jpg)
+![Right-click a file's tab and choose dsh-studio: Add to Chat](https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/features/editor-add-to-chat.jpg)
 
 Right-click in the editor body or on its tab and choose **dsh-studio: Add to Chat**; the file becomes a reference chip in the composer, with no path copying and no window switching.
 
 ### Arrange the panel anywhere
 
-![The panel placed beside or below the editor](assets/features/panel-layout.jpg)
+![The panel placed beside or below the editor](https://raw.githubusercontent.com/RonnyJung2021/dsh-studio-for-vscode/main/assets/features/panel-layout.jpg)
 
 The panel is a standard editor webview, so it can sit beside the editor, below it, or in its own editor group. It follows VS Code splits and drags, and changing the layout does not interrupt the engine or the session.
 
